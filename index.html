@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0d1f5c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tradeoil">
 <title>Tradeoil</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,12 +16,13 @@
 :root{--navy:#0d1f5c;--gold:#f7c128}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;overflow:hidden}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f5f3ee;opacity:0;transition:opacity .25s}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f5f3ee;opacity:0;transition:opacity .25s;padding-top:env(safe-area-inset-top)}
 #app.on{opacity:1}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));text-align:center}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));text-align:center;overflow-y:auto}
 .scr.on{display:flex}
 .card{background:#fff;border-radius:18px;padding:16px 22px;border-bottom:5px solid var(--gold)}
 .card img{display:block;width:180px;height:auto}
+.ic{width:88px;height:88px;border-radius:20px;box-shadow:0 8px 24px #0006}
 h1{font-size:22px;margin:0}
 p{margin:0;color:#c9d1ea;font-size:15px;line-height:1.5;max-width:34ch}
 .dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:b 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
@@ -30,12 +32,38 @@ label{text-align:left;font-weight:600;font-size:14px}
 input{width:100%;margin-top:6px;font:inherit;font-size:15px;padding:13px 14px;border-radius:10px;border:2px solid transparent;outline:none}
 input:focus{border-color:var(--gold)}
 button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:14px 22px;background:var(--gold);color:var(--navy);cursor:pointer}
+button.big{width:100%;max-width:340px;font-size:18px;padding:16px}
 button.ghost{background:transparent;color:#c9d1ea;border:1.5px solid #ffffff40;font-weight:600;font-size:14px;padding:10px 16px}
 .err{color:#ffb4ab;font-size:14px;min-height:1.2em}
+ol.steps{list-style:none;margin:0;padding:0;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:left;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;align-items:center;gap:12px;background:#ffffff12;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:grid;place-items:center}
+ol.steps svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ok{color:#9be3b0;font-weight:700}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <iframe id="app" title="Кабинет Tradeoil Group" allow="geolocation; clipboard-write; fullscreen"></iframe>
+
+<section class="scr" id="inst">
+  <img class="ic" src="icon180.png" alt="">
+  <h1>Установите приложение Tradeoil</h1>
+  <p id="instP">Значок появится на главном экране, кабинет будет открываться одним нажатием.</p>
+  <button class="big" id="instBtn" type="button" hidden>Установить</button>
+  <p class="ok" id="instOk" hidden>Готово! Откройте Tradeoil с главного экрана.</p>
+  <ol class="steps" id="stIos" hidden>
+    <li><span>Внизу Safari нажмите «Поделиться» (если её не видно — сначала «•••») <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg></span></li>
+    <li><span>Пролистайте вниз и выберите «На экран „Домой“» <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span></li>
+    <li><span>Справа вверху нажмите «Добавить»</span></li>
+  </ol>
+  <ol class="steps" id="stAnd" hidden>
+    <li><span>Справа вверху нажмите ⋮</span></li>
+    <li><span>Выберите «Добавить на главный экран»</span></li>
+    <li><span>Нажмите «Установить»</span></li>
+  </ol>
+  <button class="ghost" type="button" id="instSkip">Открыть кабинет без установки</button>
+</section>
 
 <section class="scr" id="load" aria-live="polite">
   <div class="card"><img src="logo.png" alt="Tradeoil Group"></div>
@@ -53,8 +81,8 @@ button.ghost{background:transparent;color:#c9d1ea;border:1.5px solid #ffffff40;f
 
 <section class="scr" id="setup">
   <div class="card"><img src="logo.png" alt="Tradeoil Group"></div>
-  <h1>Первый запуск</h1>
-  <p>Вставьте ссылку на кабинет. Её даёт менеджер Tradeoil Group, она заканчивается на /exec. Это нужно сделать один раз.</p>
+  <h1>Ссылка на кабинет</h1>
+  <p>Откройте кабинет по своей ссылке и нажмите вверху «Скачать». Или вставьте ссылку сюда: её даёт менеджер Tradeoil Group, она заканчивается на /exec.</p>
   <form id="f" novalidate>
     <label for="u">Ссылка на кабинет<input id="u" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
     <div class="err" id="e"></div>
@@ -63,29 +91,55 @@ button.ghost{background:transparent;color:#c9d1ea;border:1.5px solid #ffffff40;f
 </section>
 
 <script>
-const KEY='tradeoil-cabinet', fr=document.getElementById('app');
-const ok=u=>/^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(u)||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/localhost:\d+\/[^\s]*$/.test(u));
+const KEY='tradeoil-cabinet', fr=document.getElementById('app'), $=id=>document.getElementById(id);
+const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ok=u=>/^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.-]+|macros)\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(u)||(local&&/^http:\/\/localhost:\d+\/[^\s]*$/.test(u));
 const show=id=>document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
-let timer=null;
-function get(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const phone=matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:960px)').matches;
+let timer=null,bip=null;
+
+/* Ссылка на кабинет приходит в адресе (?c=…) от кнопки «Скачать» в кабинете. Она же становится адресом запуска приложения,
+   поэтому установленное приложение знает её и на iPhone, где у приложения своя отдельная память. */
+const qs=new URLSearchParams(location.search).get('c')||'';
+if(ok(qs)){try{localStorage.setItem(KEY,qs)}catch(e){}}
+function get(){if(ok(qs))return qs;try{const v=localStorage.getItem(KEY)||'';return ok(v)?v:''}catch(e){return ''}}
+
 function open(){
   const u=get();
-  if(!ok(u)){fr.classList.remove('on');fr.removeAttribute('src');show('setup');return}
+  if(!u){fr.classList.remove('on');fr.removeAttribute('src');show('setup');return}
   if(!navigator.onLine){fail('Нет интернета','Кабинет работает только онлайн. Проверьте интернет и нажмите «Повторить».');return}
   show('load');fr.classList.remove('on');
   clearTimeout(timer);timer=setTimeout(()=>fail('Кабинет долго не отвечает','Возможно, слабый интернет. Нажмите «Повторить».'),30000);
   fr.src=u+(u.includes('?')?'&':'?')+'app=1';
 }
-function fail(t,p){clearTimeout(timer);document.getElementById('offT').textContent=t;document.getElementById('offP').textContent=p;fr.classList.remove('on');show('off')}
+function fail(t,p){clearTimeout(timer);$('offT').textContent=t;$('offP').textContent=p;fr.classList.remove('on');show('off')}
 fr.addEventListener('load',()=>{if(!fr.getAttribute('src'))return;clearTimeout(timer);fr.classList.add('on');show('')});
-document.getElementById('retry').onclick=open;
-document.querySelectorAll('[data-setup]').forEach(b=>b.onclick=()=>{document.getElementById('u').value=get();show('setup')});
-document.getElementById('f').onsubmit=ev=>{ev.preventDefault();const u=document.getElementById('u').value.trim(),e=document.getElementById('e');
+$('retry').onclick=open;
+document.querySelectorAll('[data-setup]').forEach(b=>b.onclick=()=>{$('u').value=get();show('setup')});
+$('f').onsubmit=ev=>{ev.preventDefault();const u=$('u').value.trim(),e=$('e');
   if(!ok(u)){e.textContent='Это не похоже на ссылку кабинета. Она начинается с https://script.google.com/ и заканчивается на /exec.';return}
-  e.textContent='';try{localStorage.setItem(KEY,u)}catch(x){}open()};
-window.addEventListener('offline',()=>{if(!fr.classList.contains('on'))fail('Нет интернета','Кабинет работает только онлайн. Проверьте интернет и нажмите «Повторить».')});
-window.addEventListener('online',()=>{if(document.getElementById('off').classList.contains('on'))open()});
-if(location.hash==='#setup'){history.replaceState(null,'',location.pathname);document.getElementById('u').value=get();show('setup')}else open();
+  e.textContent='';try{localStorage.setItem(KEY,u)}catch(x){}
+  if(!ok(qs)&&!standalone){location.replace(location.pathname+'?c='+encodeURIComponent(u));return}open()};
+window.addEventListener('offline',()=>{if(!fr.classList.contains('on')&&!$('inst').classList.contains('on'))fail('Нет интернета','Кабинет работает только онлайн. Проверьте интернет и нажмите «Повторить».')});
+window.addEventListener('online',()=>{if($('off').classList.contains('on'))open()});
+
+/* Экран установки: только в браузере телефона, не в уже установленном приложении */
+function install(){
+  show('inst');
+  if(ios){$('stIos').hidden=false;$('instP').textContent='Три шага — и значок Tradeoil появится на экране «Домой».'}
+  else{setTimeout(()=>{if(!bip)$('stAnd').hidden=false},1500)}
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('instBtn').hidden=false;$('stAnd').hidden=true});
+$('instBtn').onclick=async()=>{if(!bip)return;bip.prompt();const r=await bip.userChoice.catch(()=>null);bip=null;$('instBtn').hidden=true;if(r&&r.outcome==='accepted'){$('instOk').hidden=false}else{$('stAnd').hidden=false}};
+window.addEventListener('appinstalled',()=>{$('instBtn').hidden=true;$('stAnd').hidden=true;$('instOk').hidden=false});
+$('instSkip').onclick=()=>{try{sessionStorage.setItem('tradeoil-web','1')}catch(e){}open()};
+
+let web=false;try{web=sessionStorage.getItem('tradeoil-web')==='1'}catch(e){}
+if(location.hash==='#setup'){history.replaceState(null,'',location.pathname+location.search);$('u').value=get();show('setup')}
+else if(!standalone&&phone&&!web)install();
+else open();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

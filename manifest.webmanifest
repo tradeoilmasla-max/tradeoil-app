@@ -2,8 +2,6 @@
   "name": "Tradeoil Group — кабинет",
   "short_name": "Tradeoil",
   "description": "Личный кабинет Tradeoil Group: заказы, остатки, продажи",
-  "id": "./",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
